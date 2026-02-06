@@ -1,0 +1,26 @@
+name: Alerta CI Hola Mundo
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  notificacion:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Ejecutar Hola Mundo
+        run: |
+          node index.js
+
+      - name: Enviar notificación a ntfy
+        run: |
+          curl -X POST \
+          -H "Title: Recordatorio DevOps" \
+          -H "Priority: high" \
+          -d "Se ha subido código a la rama MAIN del repositorio hola-mundo-ci" \
+          https://ntfy.sh/devops-itla
